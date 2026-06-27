@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería Reina Sofía — San Isidro, Tenerife</title>
+<meta name="description" content="Cafetería y churrería en el corazón de San Isidro. Churros caseros desde las 5:30h, menú del día a 10€, tapas y raciones. Abiertos hasta las 23:00h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1B4F8A;
+  --blue2:#154080;
+  --blue3:#0D3060;
+  --blue-mid:#4A7DB5;
+  --blue-light:#E8F1FA;
+  --blue-pale:#F2F7FD;
+  --white:#FFFFFF;
+  --off:#F8FAFB;
+  --gray:#6B7280;
+  --light-gray:#9CA3AF;
+  --border:#E5EAF0;
+  --dark:#1F2937;
+  --radius:14px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--dark);font-family:'Inter',sans-serif;font-weight:400;min-height:100vh;overflow-x:hidden}
+.ann{background:var(--blue3);color:rgba(255,255,255,0.85);text-align:center;font-size:13px;padding:10px 20px;letter-spacing:0.3px}
+.ann strong{color:#fff;font-weight:600}
+.ann span{margin:0 14px;opacity:0.4}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(27,79,138,0.07)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 24px}
+.logo{display:flex;flex-direction:column;line-height:1;cursor:default;text-decoration:none}
+.logo-top{font-size:10px;color:var(--gray);letter-spacing:3px;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.logo-main{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--blue)}
+.logo-main em{font-style:italic;color:var(--blue-mid)}
+nav{display:flex;gap:32px;align-items:center}
+nav a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.2px;transition:color .2s}
+nav a:hover{color:var(--blue)}
+.header-cta{background:var(--blue);color:#fff;border:none;border-radius:50px;padding:11px 24px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;letter-spacing:0.2px;transition:background .2s,transform .1s}
+.header-cta:hover{background:var(--blue2)}
+.header-cta:active{transform:scale(0.97)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px;overflow:hidden}
+.hero-left{padding:72px 60px;display:flex;flex-direction:column;justify-content:center;background:var(--white);position:relative}
+.hero-stripe{position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,var(--blue) 0,var(--blue) 18px,var(--white) 18px,var(--white) 36px)}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--blue-mid);margin-bottom:20px}
+.hero-tag::after{content:'';width:40px;height:1.5px;background:var(--blue-mid);opacity:0.5}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,5vw,70px);font-weight:700;line-height:1.05;color:var(--blue3);margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--blue-mid)}
+.hero-sub{font-size:16px;color:var(--gray);line-height:1.7;margin-bottom:36px;max-width:420px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:14px 32px;border-radius:50px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.2px;transition:background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--blue2)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid var(--blue);padding:13px 28px;border-radius:50px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.2px;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.hero-badges{display:flex;gap:24px;flex-wrap:wrap}
+.hero-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray)}
+.hero-badge strong{color:var(--dark);font-weight:600}
+.badge-dot{width:6px;height:6px;background:var(--blue-mid);border-radius:50%;flex-shrink:0}
+.hero-right{position:relative;overflow:hidden;min-height:360px}
+.hero-right img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.hero-right:hover img{transform:scale(1.04)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,79,138,0.18) 0%,transparent 55%)}
+.hero-photo-badge{position:absolute;bottom:28px;left:28px;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,0.12)}
+.hpb-stars{color:#F59E0B;font-size:14px;letter-spacing:1px}
+.hpb-text{font-size:12px;color:var(--dark);font-weight:500;line-height:1.3}
+.hpb-text span{display:block;color:var(--gray);font-weight:400;font-size:11px}
+.ribbon{background:var(--blue);color:rgba(255,255,255,0.8);padding:14px 24px}
+.ribbon-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;align-items:center}
+.ri{display:flex;align-items:center;gap:8px;font-size:13px}
+.ri svg{opacity:0.6;flex-shrink:0}
+.ri strong{color:#fff;font-weight:600}
+.ri a{color:#BDD8F8;text-decoration:none;font-weight:600;transition:opacity .2s}
+.ri a:hover{opacity:0.75}
+.ri-sep{width:1px;height:16px;background:rgba(255,255,255,0.18)}
+.section{padding:72px 24px}
+.section-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-mid);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.section-eyebrow::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);font-weight:700;color:var(--blue3);margin-bottom:10px;line-height:1.1}
+.section-title em{font-style:italic;color:var(--blue-mid)}
+.section-lead{color:var(--gray);font-size:15px;line-height:1.7;max-width:540px;margin-bottom:48px}
+.section-wrap{max-width:1200px;margin:0 auto}
+.esp-section{background:var(--blue-pale);padding:72px 24px}
+.esp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:48px}
+.esp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:30px 26px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.esp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)}
+.esp-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(27,79,138,0.12)}
+.esp-icon{width:34px;height:34px;margin-bottom:18px;display:block;color:var(--blue)}
+.esp-icon svg{width:100%;height:100%}
+.esp-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--blue3);margin-bottom:8px}
+.esp-desc{font-size:13px;color:var(--gray);line-height:1.65}
+.esp-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:4px 12px;border-radius:50px;letter-spacing:0.3px}
+.menu-dia-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:48px}
+.menu-dia-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.menu-dia-img img{width:100%;height:100%;object-fit:cover}
+.menu-dia-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,79,138,0.4) 0%,transparent 50%)}
+.menu-dia-price-badge{position:absolute;top:20px;right:20px;background:var(--blue);color:#fff;border-radius:50%;width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;box-shadow:0 4px 16px rgba(27,79,138,0.35)}
+.menu-dia-price-badge .price{font-size:22px;font-weight:700;line-height:1}
+.menu-dia-price-badge .label{font-size:10px;font-weight:400;opacity:0.8;margin-top:2px}
+.menu-dia-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.mdc-header{background:var(--blue);color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.mdc-header h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.mdc-header .mdc-price{font-family:'Playfair Display',serif;font-size:26px;font-weight:700}
+.mdc-header .mdc-label{font-size:11px;opacity:0.7;margin-top:1px}
+.mdc-body{padding:22px 24px}
+.mdc-group{margin-bottom:20px}
+.mdc-group:last-child{margin-bottom:0}
+.mdc-group-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue-mid);font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.mdc-item{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dark);padding:6px 0;border-bottom:1px dashed var(--border)}
+.mdc-item:last-child{border-bottom:none}
+.mdc-item::before{content:'';width:5px;height:5px;background:var(--blue-mid);border-radius:50%;flex-shrink:0}
+.mdc-includes{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--gray);display:flex;gap:18px;flex-wrap:wrap}
+.mdc-includes span{display:flex;align-items:center;gap:6px}
+.mdc-includes span::before{content:'';width:4px;height:4px;background:var(--blue-mid);border-radius:50%;flex-shrink:0}
+.mdc-footer{background:var(--blue-pale);padding:14px 24px;font-size:12px;color:var(--blue);font-weight:500;text-align:center}
+.gallery-section{background:var(--off);padding:72px 24px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px;margin-top:48px}
+.gallery-grid .g-main{grid-column:1/3;grid-row:1/3;aspect-ratio:4/3}
+.gallery-item{border-radius:14px;overflow:hidden;background:var(--border)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-item:hover img{transform:scale(1.05)}
+.g-side{aspect-ratio:3/4}
+.about-section{background:var(--blue3);color:rgba(255,255,255,0.85);padding:72px 24px}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#BDD8F8;font-weight:600;margin-bottom:16px}
+.about-inner h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,42px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:18px}
+.about-inner h2 em{font-style:italic;color:#BDD8F8}
+.about-inner p{font-size:15px;line-height:1.75;color:rgba(255,255,255,0.65);margin-bottom:12px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.astat{padding:22px;background:rgba(255,255,255,0.07);border-radius:12px;border:1px solid rgba(255,255,255,0.1);text-align:center}
+.astat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#BDD8F8;line-height:1;margin-bottom:4px}
+.astat-label{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.4}
+.contacto-section{padding:72px 24px;background:var(--white)}
+.contacto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.contacto-card{background:var(--blue-pale);border:1px solid var(--border);border-radius:20px;padding:28px 24px}
+.contacto-icon{width:30px;height:30px;margin-bottom:16px;display:block;color:var(--blue)}
+.contacto-icon svg{width:100%;height:100%}
+.contacto-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--blue3);margin-bottom:16px}
+.hours-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.hours-list li{display:flex;justify-content:space-between;font-size:13px;color:var(--gray);padding:8px 0;border-bottom:1px solid var(--border)}
+.hours-list li:last-child{border-bottom:none}
+.hours-list li span:last-child{color:var(--dark);font-weight:500}
+.contact-link{display:flex;align-items:center;gap:10px;margin-top:8px;text-decoration:none;color:var(--dark);font-size:14px;font-weight:500;transition:color .2s;padding:6px 0;border-bottom:1px solid var(--border)}
+.contact-link:last-child{border-bottom:none}
+.contact-link:hover{color:var(--blue)}
+.contact-link svg{flex-shrink:0;opacity:0.5;width:15px;height:15px}
+.map-placeholder{background:var(--blue-light);border-radius:10px;height:120px;display:flex;align-items:center;justify-content:center;color:var(--blue-mid);font-size:13px;font-weight:500;margin-bottom:14px;border:1px dashed var(--blue-mid)}
+.cta-banner{background:var(--white);border:1.5px solid var(--border);border-radius:24px;padding:64px 40px;text-align:center;box-shadow:0 4px 40px rgba(27,79,138,0.07)}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--blue3);margin-bottom:10px;line-height:1.1}
+.cta-banner h2 em{font-style:italic;color:var(--blue-mid)}
+.cta-banner p{color:var(--gray);margin-bottom:32px;font-size:15px;line-height:1.7}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--blue3);color:rgba(255,255,255,0.5);padding:48px 24px 28px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:5px}
+.footer-logo em{font-style:italic;color:#BDD8F8}
+.footer-tagline{font-size:12px;color:rgba(255,255,255,0.35)}
+.footer-col h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:600;margin-bottom:12px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);border-top:1px solid rgba(255,255,255,0.08);margin-top:40px;padding-top:22px;text-align:center;width:100%}
+.footer-copy a{color:rgba(255,255,255,0.35);text-decoration:none}
+.footer-copy a:hover{color:#fff}
+.stripe-divider{height:8px;background:repeating-linear-gradient(90deg,var(--blue) 0,var(--blue) 20px,var(--white) 20px,var(--white) 40px)}
+.float-wa{position:fixed;bottom:28px;right:26px;z-index:150;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.45);transition:transform .2s,box-shadow .2s}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,0.55)}
+.float-wa svg{width:28px;height:28px}
+.float-wa-label{position:absolute;right:68px;background:var(--dark);color:#fff;white-space:nowrap;padding:7px 14px;border-radius:50px;font-size:12px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.float-wa:hover .float-wa-label{opacity:1}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{display:none}
+  .hero-left{padding:48px 28px 48px 36px}
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .contacto-grid{grid-template-columns:1fr}
+  .menu-dia-wrap{grid-template-columns:1fr;gap:28px}
+  .menu-dia-img{display:none}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .g-main{grid-column:1/3;grid-row:auto;aspect-ratio:16/9}
+  .g-side{aspect-ratio:auto;height:180px}
+}
+@media(max-width:640px){
+  nav{display:none}
+  .hero-ctas{flex-direction:column;gap:10px}
+  .cta-banner{padding:44px 24px}
+  .contacto-grid{gap:14px}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-grid .g-main{grid-column:auto;aspect-ratio:4/3}
+  .g-side{height:200px}
+  .esp-grid{grid-template-columns:1fr 1fr}
+  .cta-btns{flex-direction:column;align-items:center}
+  footer .footer-inner{flex-direction:column;gap:28px}
+}
+</style>
+</head>
+<body>
+<div class="ann">
+  Churros caseros desde las <strong>5:30h</strong>
+  <span>·</span>
+  Menú del Día <strong>10€</strong>
+  <span>·</span>
+  <strong>922 000 000</strong>
+</div>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-top">Cafetería · San Isidro</span>
+      <span class="logo-main">Reina <em>Sofía</em></span>
+    </a>
+    <nav>
+      <a href="#menu-dia">Menú del Día</a>
+      <a href="#especialidades">Carta</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Horario</a>
+    </nav>
+    <a href="tel:+34922000000" class="header-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Llamar ahora
+    </a>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-stripe"></div>
+    <div class="hero-tag">Desde 1990 en San Isidro</div>
+    <h1>Buenos días,<br><em>San Isidro.</em></h1>
+    <p class="hero-sub">Churros recién hechos, el café de siempre y el menú que llevas años esperando. Abrimos cuando los demás duermen.</p>
+    <div class="hero-ctas">
+      <a href="#menu-dia" class="btn-primary">Ver Menú del Día →</a>
+      <a href="https://wa.me/34922000000" class="btn-outline">WhatsApp</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><div class="badge-dot"></div>Abre a las <strong>5:30h</strong></div>
+      <div class="hero-badge"><div class="badge-dot"></div>Menú desde <strong>10€</strong></div>
+      <div class="hero-badge"><div class="badge-dot"></div>Terraza <strong>disponible</strong></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=85&auto=format&fit=crop" alt="Interior Cafetería Reina Sofía" loading="eager" onerror="this.src='https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=80&auto=format&fit=crop'">
+    <div class="hero-overlay"></div>
+    <div class="hero-photo-badge">
+      <div>
+        <div class="hpb-stars">★★★★☆</div>
+        <div class="hpb-text">+68 reseñas<span>en TripAdvisor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <div class="ri">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Av. Santa Cruz, 170 · <strong>San Isidro</strong></span>
+    </div>
+    <div class="ri-sep"></div>
+    <div class="ri">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span><strong>5:30h</strong> – 23:00h · Todos los días</span>
+    </div>
+    <div class="ri-sep"></div>
+    <div class="ri">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      <a href="tel:+34922000000">922 000 000</a>
+    </div>
+    <div class="ri-sep"></div>
+    <div class="ri">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      <span>Menú del Día <strong>10€</strong></span>
+    </div>
+  </div>
+</div>
+<section class="esp-section" id="especialidades">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Nuestra carta</div>
+    <h2 class="section-title reveal">Para cada <em>momento</em> del día</h2>
+    <div class="esp-grid">
+      <div class="esp-card reveal">
+        <span class="esp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        <div class="esp-name">Desayunos</div>
+        <div class="esp-desc">Churros recién hechos con chocolate caliente, tostadas con aceite y tomate, bocadillos variados y café de verdad. Desde las 5:30h.</div>
+        <span class="esp-tag">Desde 5:30h</span>
+      </div>
+      <div class="esp-card reveal">
+        <span class="esp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span>
+        <div class="esp-name">Menú del Día</div>
+        <div class="esp-desc">Dos platos, postre, pan y bebida por solo 10€. Primeros y segundos que cambian cada día con productos frescos del mercado.</div>
+        <span class="esp-tag">10€ · Desde 13:00h</span>
+      </div>
+      <div class="esp-card reveal">
+        <span class="esp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="M20 2H4l2 7.5A5.5 5.5 0 0012 15a5.5 5.5 0 005.93-5.5L20 2z"/></svg></span>
+        <div class="esp-name">Tapas y Raciones</div>
+        <div class="esp-desc">Papas arrugadas con mojo, croquetas caseras, bocadillos especiales y raciones para compartir. La cocina canaria de siempre.</div>
+        <span class="esp-tag">Todo el día</span>
+      </div>
+      <div class="esp-card reveal">
+        <span class="esp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>
+        <div class="esp-name">Cafetería</div>
+        <div class="esp-desc">Café, cortado, con leche o americano. Zumos naturales, batidos, refrescos y cañas bien frías para cualquier hora del día.</div>
+        <span class="esp-tag">Hasta las 23:00h</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="stripe-divider"></div>
+<section class="section" id="menu-dia">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Menú del Día</div>
+    <h2 class="section-title reveal">Cocina de <em>mercado</em></h2>
+    <p class="section-lead reveal">Cambia cada día. Siempre fresco. Siempre a 10€ con bebida y postre incluidos.</p>
+    <div class="menu-dia-wrap">
+      <div class="menu-dia-img reveal">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85&auto=format&fit=crop" alt="Menú del día" onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop'">
+        <div class="menu-dia-img-overlay"></div>
+        <div class="menu-dia-price-badge"><span class="price">10€</span><span class="label">completo</span></div>
+      </div>
+      <div class="menu-dia-card reveal">
+        <div class="mdc-header">
+          <div><h3>Menú del Día</h3><div class="mdc-label">Ejemplo de esta semana</div></div>
+          <div style="text-align:right"><div class="mdc-price">10€</div><div class="mdc-label">todo incluido</div></div>
+        </div>
+        <div class="mdc-body">
+          <div class="mdc-group">
+            <div class="mdc-group-title">Primeros</div>
+            <div class="mdc-item">Sopa de verduras casera</div>
+            <div class="mdc-item">Ensalada mixta</div>
+            <div class="mdc-item">Macarrones con tomate</div>
+            <div class="mdc-item">Potaje canario del día</div>
+          </div>
+          <div class="mdc-group">
+            <div class="mdc-group-title">Segundos</div>
+            <div class="mdc-item">Filete de cerdo con papas</div>
+            <div class="mdc-item">Pollo asado al horno</div>
+            <div class="mdc-item">Pescado del día a la plancha</div>
+            <div class="mdc-item">Chuletas de cerdo</div>
+          </div>
+          <div class="mdc-group">
+            <div class="mdc-group-title">Postres</div>
+            <div class="mdc-item">Flan casero</div>
+            <div class="mdc-item">Fruta del tiempo</div>
+            <div class="mdc-item">Yogur natural</div>
+          </div>
+          <div class="mdc-includes"><span>Pan incluido</span><span>Agua o vino</span><span>Café de cortesía</span></div>
+        </div>
+        <div class="mdc-footer">Disponible de lunes a domingo · 13:00h – 16:00h</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="gallery-section">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Galería</div>
+    <h2 class="section-title reveal">Ven y <em>disfruta</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item g-main reveal"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1000&q=85&auto=format&fit=crop" alt="Terraza Reina Sofía" loading="lazy"></div>
+      <div class="gallery-item g-side reveal"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&auto=format&fit=crop" alt="Café Reina Sofía" loading="lazy"></div>
+      <div class="gallery-item g-side reveal"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=85&auto=format&fit=crop" alt="Tapas Reina Sofía" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section class="about-section" id="nosotros">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-eyebrow">Nuestra historia</div>
+      <h2>El bar de San Isidro<br>de toda <em>la vida</em></h2>
+      <p>Llevamos décadas siendo el punto de encuentro de San Isidro. Desde el albañil que desayuna antes del amanecer hasta la familia que viene a comer el domingo.</p>
+      <p>Cocina honesta, raciones generosas y ese trato cercano que ya no se encuentra en todas partes.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="astat"><div class="astat-num">5:30</div><div class="astat-label">Hora de apertura, todos los días</div></div>
+      <div class="astat"><div class="astat-num">10€</div><div class="astat-label">Menú completo del día</div></div>
+      <div class="astat"><div class="astat-num">+68</div><div class="astat-label">Opiniones en TripAdvisor</div></div>
+      <div class="astat"><div class="astat-num" style="font-size:20px;padding-top:6px">Terraza</div><div class="astat-label">Avenida Santa Cruz</div></div>
+    </div>
+  </div>
+</section>
+<div class="stripe-divider"></div>
+<section class="contacto-section" id="contacto">
+  <div class="section-wrap">
+    <div class="section-eyebrow reveal">Encuéntranos</div>
+    <h2 class="section-title reveal">Horario y <em>contacto</em></h2>
+    <div class="contacto-grid">
+      <div class="contacto-card reveal">
+        <span class="contacto-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <h3>Horario</h3>
+        <ul class="hours-list">
+          <li><span>Lunes – Viernes</span><span>5:30 – 23:00</span></li>
+          <li><span>Sábado</span><span>5:30 – 23:00</span></li>
+          <li><span>Domingo</span><span>5:30 – 23:00</span></li>
+          <li><span>Menú del Día</span><span>13:00 – 16:00</span></li>
+        </ul>
+      </div>
+      <div class="contacto-card reveal">
+        <span class="contacto-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <h3>Ubicación</h3>
+        <div class="map-placeholder">Av. Santa Cruz, 170 · San Isidro</div>
+        <p style="color:var(--gray);font-size:13px;line-height:1.7;margin-bottom:14px">Av. Santa Cruz, 170<br>San Isidro, Granadilla de Abona<br>Tenerife, 38611</p>
+        <a href="https://maps.google.com/?q=Av.+Santa+Cruz+170+San+Isidro+Tenerife" target="_blank" class="btn-outline" style="font-size:13px;padding:10px 22px">Ver en Google Maps →</a>
+      </div>
+      <div class="contacto-card reveal">
+        <span class="contacto-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></span>
+        <h3>Contáctanos</h3>
+        <a href="tel:+34922000000" class="contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>922 000 000</a>
+        <a href="https://wa.me/34922000000" class="contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>WhatsApp</a>
+        <a href="https://www.tripadvisor.es/Restaurant_Review-g4327545-d4931436-Reviews-Reina_Sofia-San_Isidro_Tenerife_Canary_Islands.html" target="_blank" class="contact-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Reseñas en TripAdvisor</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="padding:0 24px 80px;max-width:1248px;margin:0 auto">
+  <div class="cta-banner reveal">
+    <h2>¿Reservas o consultas?<br><em>Estamos a tu disposición</em></h2>
+    <p>Llámanos o escríbenos por WhatsApp. Sin complicaciones, sin apps.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/34922000000" class="btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Escribir por WhatsApp</a>
+      <a href="tel:+34922000000" class="btn-outline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>Llamar ahora</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-logo">Reina <em>Sofía</em></div><p class="footer-tagline">Cafetería & Churrería · San Isidro, Tenerife</p></div>
+    <div class="footer-col"><h4>Horario</h4><div class="footer-links"><a href="#">Todos los días: 5:30 – 23:00h</a><a href="#">Menú del Día: 13:00 – 16:00h</a></div></div>
+    <div class="footer-col"><h4>Contacto</h4><div class="footer-links"><a href="tel:+34922000000">922 000 000</a><a href="https://wa.me/34922000000">WhatsApp</a><a href="#">Av. Santa Cruz, 170 · San Isidro</a></div></div>
+  </div>
+  <div class="footer-copy">© 2025 Cafetería Reina Sofía · San Isidro, Tenerife &nbsp;·&nbsp; Web diseñada por <a href="#">Wolna</a></div>
+</footer>
+<a href="https://wa.me/34922000000" class="float-wa" title="Escríbenos por WhatsApp">
+  <span class="float-wa-label">Escríbenos</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<script>
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
